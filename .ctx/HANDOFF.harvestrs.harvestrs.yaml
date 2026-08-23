@@ -1,0 +1,66 @@
+timestamp: "2026-08-23T00:00:00Z"
+repo: harvestrs
+branch: main
+head_sha: 5d9b567d0a11171eca73e335bd0d75b9a97ecb7e
+status: stable
+
+## Summary
+
+Stable, feature-complete harvester CLI for aggregating content from multiple sources (Obsidian, Pieces, Git, Facets, Memory) into a unified JSONL output with SQLite deduplication. All recent work is bug fixes and maintenance.
+
+## Recent Commits (7 commits, 2026-04-14 to 2026-04-18)
+
+- `5d9b567` ci: add CodeRabbit review config (2026-04-18)
+- `e2215de` fix(dedup): include source ID in content hash to prevent cross-source dedup collisions (#2) (#13) (2026-04-18)
+- `bf7f2e1` fix(facets): skip malformed JSON files instead of aborting harvest (#8) (#12) (2026-04-18)
+- `e48d46c` fix(sync): use full slug as project key to prevent name collisions (#6) (#11) (2026-04-18)
+- `efe69cd` fix(config): remove hardcoded iCloud vault path fallback (#4) (#10) (2026-04-18)
+- `85b3c93` fix(sync): skip vault write when content is unchanged (#3) (#9) (2026-04-18)
+- `8c31a1b` fix(cli): use PathBuf for tilde expansion in --dedup-db path (#1) (2026-04-18)
+
+## Working Tree
+
+- **Dirty**: 2 untracked files (not staged for commit)
+  - `.DS_Store` (macOS metadata, gitignored)
+  - `.ctx/` (handoff context, gitignored)
+- **Branches**: main (tracking origin/main, up-to-date)
+- **Ahead/Behind**: 0 commits ahead, 0 behind
+
+## Tests
+
+- **Status**: PASS
+- **Count**: 24 tests run, 24 passed, 0 skipped
+- **Coverage**: harvester-core, sources (all adapters), cli (config, dedup, sync)
+- **Profile**: Rust 2024, workspace members: crates/core, crates/sources, crates/cli
+
+## Architecture
+
+- **Crate Structure**: Workspace with 3 members (core, sources, cli)
+- **Core Dependencies**: tokio, serde, git2, rusqlite, reqwest, chrono, walkdir
+- **Features**: Async (tokio), SQLite deduplication, multi-source aggregation
+- **License**: MIT OR Apache-2.0
+
+## Inferable Status
+
+- **Last feature work**: 2026-03-30 (composition root, vault sync, source adapters)
+- **Current focus**: Bug fixes, robustness (dedup collisions, malformed JSON handling, config edge cases)
+- **Maintenance**: ci/cd standardized, pre-commit hooks active, CodeRabbit integration added
+- **Code quality**: Passing clippy, all tests green
+
+## Build/Test Commands
+
+```bash
+just ci                    # Full gate: fmt-check + clippy + tests
+cargo nextest run --workspace  # Run all tests
+cargo build --workspace    # Debug build
+```
+
+## Known Gaps
+
+None identified. Blockers: None.
+
+## Next Steps
+
+1. Consider addressing any pending CodeRabbit review feedback (newly integrated)
+2. Evaluate backlog of issues (multiple .gone branches suggest merged/closed work)
+3. Monitor for user-reported bugs in production harvesting scenarios
