@@ -1,3 +1,5 @@
+//! Defines command-line options and resolves configured filesystem paths.
+
 use clap::Parser;
 use std::path::PathBuf;
 
@@ -33,6 +35,7 @@ pub struct Config {
 }
 
 impl Config {
+    /// Resolves the deduplication database path, expanding a leading `~` when possible.
     pub fn dedup_db_path(&self) -> PathBuf {
         let path = PathBuf::from(&self.dedup_db);
 
@@ -60,9 +63,7 @@ impl Config {
         std::env::var("OBSIDIAN_VAULT_PATH")
             .map(PathBuf::from)
             .map_err(|_| {
-                anyhow::anyhow!(
-                    "vault path not set: use --vault or OBSIDIAN_VAULT_PATH env var"
-                )
+                anyhow::anyhow!("vault path not set: use --vault or OBSIDIAN_VAULT_PATH env var")
             })
     }
 }
@@ -109,7 +110,10 @@ mod tests {
         assert!(cfg_with_flag.vault_path().is_ok());
         // And that without flag AND without env, it returns Err (run sequentially if env clean).
         if std::env::var("OBSIDIAN_VAULT_PATH").is_err() {
-            assert!(cfg.vault_path().is_err(), "expected error when vault not configured");
+            assert!(
+                cfg.vault_path().is_err(),
+                "expected error when vault not configured"
+            );
         }
     }
 

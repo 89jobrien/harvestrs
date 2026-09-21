@@ -1,3 +1,5 @@
+//! Stores emitted content hashes in SQLite for cross-run deduplication.
+
 use anyhow::Result;
 use rusqlite::Connection;
 
@@ -8,6 +10,7 @@ pub struct DedupStore {
 }
 
 impl DedupStore {
+    /// Opens the database and creates the hash table if it does not exist.
     #[allow(dead_code)]
     pub fn open(path: &str) -> Result<Self> {
         let conn = Connection::open(path)?;
@@ -20,6 +23,7 @@ impl DedupStore {
         Ok(Self { conn })
     }
 
+    /// Returns whether the hash has already been recorded.
     #[allow(dead_code)]
     pub fn seen(&self, hash: &str) -> Result<bool> {
         let count: i64 = self.conn.query_row(
@@ -30,6 +34,7 @@ impl DedupStore {
         Ok(count > 0)
     }
 
+    /// Records the hash with the current SQLite timestamp if it is new.
     #[allow(dead_code)]
     pub fn mark_seen(&self, hash: &str) -> Result<()> {
         self.conn.execute(

@@ -1,3 +1,5 @@
+//! Provides the built-in facets, memory, Git, Obsidian, and Pieces source adapters.
+
 pub mod facets;
 pub use facets::FacetsSource;
 

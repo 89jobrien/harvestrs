@@ -1,3 +1,5 @@
+//! Defines identifiers and records shared by harvest source adapters.
+
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
@@ -24,6 +26,7 @@ pub struct HarvestedItem {
 }
 
 impl HarvestedItem {
+    /// Creates an item whose ID hashes its source and content.
     pub fn new(source: SourceId, content: String, metadata: serde_json::Value) -> Self {
         use sha2::{Digest, Sha256};
         // Include the source ID in the hash so that identical content from different

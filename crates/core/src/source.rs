@@ -1,3 +1,5 @@
+//! Defines the asynchronous interface implemented by harvest source adapters.
+
 use crate::{HarvestError, HarvestedItem};
 use async_trait::async_trait;
 

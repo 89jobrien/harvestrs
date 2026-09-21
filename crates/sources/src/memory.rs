@@ -1,3 +1,5 @@
+//! Harvests Markdown memories from Claude Code project directories.
+
 use async_trait::async_trait;
 use harvester_core::{HarvestError, HarvestedItem, Source, SourceId};
 use std::path::PathBuf;
@@ -8,10 +10,12 @@ pub struct MemorySource {
 }
 
 impl MemorySource {
+    /// Creates a source that scans project memories below `projects_root`.
     pub fn new(projects_root: PathBuf) -> Self {
         Self { projects_root }
     }
 
+    /// Returns the Claude Code projects directory under the user's home directory.
     pub fn default_path() -> PathBuf {
         dirs::home_dir()
             .unwrap_or_default()

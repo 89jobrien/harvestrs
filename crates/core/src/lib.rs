@@ -1,3 +1,5 @@
+//! Provides shared source abstractions, harvested item types, and errors.
+
 pub mod error;
 pub mod source;
 pub mod types;

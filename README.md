@@ -10,13 +10,13 @@ cargo install --path crates/cli
 
 ## Usage
 
-```
+```text
 harvestrs [OPTIONS]
 ```
 
 ### Options
 
-```
+```text
 -o, --output <FILE>              Write harvested items to a file (default: stdout)
     --dedup-db <PATH>            SQLite dedup database (default: ~/.harvestrs/dedup.db)
     --vault <PATH>               Obsidian vault root (overrides OBSIDIAN_VAULT_PATH env var)
@@ -27,13 +27,13 @@ harvestrs [OPTIONS]
 
 ### Sources
 
-| Source | What it collects |
-|--------|-----------------|
-| `memory` | Claude Code project memory from `~/.claude/projects` |
-| `facets` | Claude usage-data facets from `~/.claude/usage-data/facets` |
-| `git` | Recent commits from git repos detected under `~/dev` |
-| `obsidian` | Daily notes from `<vault>/_daily` |
-| `pieces` | Pieces app activity via its local API |
+| Source     | What it collects                                            |
+| ---------- | ----------------------------------------------------------- |
+| `memory`   | Claude Code project memory from `~/.claude/projects`        |
+| `facets`   | Claude usage-data facets from `~/.claude/usage-data/facets` |
+| `git`      | Recent commits from git repos detected under `~/dev`        |
+| `obsidian` | Daily notes from `<vault>/_daily`                           |
+| `pieces`   | Pieces app activity via its local API                       |
 
 Each run syncs new Claude memory files to the Obsidian vault, then harvests all enabled sources, deduplicates against the SQLite store, and emits new items as JSONL to stdout or a file.
 

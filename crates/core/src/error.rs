@@ -1,3 +1,5 @@
+//! Defines failures produced while reading and parsing harvest sources.
+
 #[derive(Debug, thiserror::Error)]
 pub enum HarvestError {
     #[error("source '{source_id}' failed: {reason}")]

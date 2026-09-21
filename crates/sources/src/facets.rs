@@ -1,3 +1,5 @@
+//! Harvests summaries and goals from Claude usage facet JSON files.
+
 use async_trait::async_trait;
 use harvester_core::{HarvestError, HarvestedItem, Source, SourceId};
 use std::path::PathBuf;
@@ -8,10 +10,12 @@ pub struct FacetsSource {
 }
 
 impl FacetsSource {
+    /// Creates a source that reads facet files from `facets_dir`.
     pub fn new(facets_dir: PathBuf) -> Self {
         Self { facets_dir }
     }
 
+    /// Returns the Claude usage facets directory under the user's home directory.
     pub fn default_path() -> PathBuf {
         dirs::home_dir()
             .unwrap_or_default()
@@ -130,7 +134,10 @@ mod tests {
 
         let source = FacetsSource::new(dir.path().to_path_buf());
         // Must not return Err — malformed file is skipped, valid file is harvested.
-        let items = source.harvest().await.expect("harvest should not abort on bad JSON");
+        let items = source
+            .harvest()
+            .await
+            .expect("harvest should not abort on bad JSON");
         assert_eq!(items.len(), 1, "expected 1 valid item, got {}", items.len());
         assert!(items[0].content.contains("Valid item"));
     }

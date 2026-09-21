@@ -1,3 +1,5 @@
+//! Harvests recent commit messages from local Git repositories.
+
 use async_trait::async_trait;
 use harvester_core::{HarvestError, HarvestedItem, Source, SourceId};
 use std::path::PathBuf;
@@ -8,6 +10,7 @@ pub struct GitSource {
 }
 
 impl GitSource {
+    /// Creates a source limited to `max_commits_per_repo` commits per repository.
     pub fn new(repo_dirs: Vec<PathBuf>, max_commits_per_repo: usize) -> Self {
         Self {
             repo_dirs,
@@ -15,6 +18,7 @@ impl GitSource {
         }
     }
 
+    /// Lists immediate children of `~/dev` that contain a `.git` directory.
     pub fn default_repos() -> Vec<PathBuf> {
         let dev = dirs::home_dir().unwrap_or_default().join("dev");
         std::fs::read_dir(&dev)

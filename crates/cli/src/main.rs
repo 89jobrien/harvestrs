@@ -1,3 +1,5 @@
+//! Runs memory sync, source harvesting, deduplication, and JSONL output.
+
 mod config;
 mod dedup;
 mod sync;

@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "quality_score": 0.5676969696969695,
+  "iosp_score": 0.9696969696969697,
+  "violations": 1,
+  "total": 55,
+  "complexity_warnings": 1,
+  "magic_number_warnings": 5,
+  "nesting_depth_warnings": 0,
+  "function_length_warnings": 3,
+  "unsafe_warnings": 1,
+  "error_handling_warnings": 1,
+  "duplicate_groups": 0,
+  "dead_code_warnings": 3,
+  "fragment_groups": 0,
+  "boilerplate_warnings": 0,
+  "srp_struct_warnings": 1,
+  "srp_module_warnings": 0,
+  "wildcard_import_warnings": 0,
+  "sdp_violations": 0,
+  "coupling_warnings": 0,
+  "coupling_cycles": 0,
+  "tq_no_assertion_warnings": 0,
+  "tq_no_sut_warnings": 0,
+  "tq_untested_warnings": 3,
+  "tq_uncovered_warnings": 0,
+  "tq_untested_logic_warnings": 0,
+  "structural_srp_warnings": 1,
+  "structural_coupling_warnings": 0,
+  "total_findings": 20,
+  "violation_details": [
+    {
+      "name": "main",
+      "file": "crates/cli/src/main.rs",
+      "line": 14
+    }
+  ]
+}

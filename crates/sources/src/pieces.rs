@@ -1,3 +1,5 @@
+//! Harvests activity descriptions from a local PiecesOS API.
+
 use async_trait::async_trait;
 use harvester_core::{HarvestError, HarvestedItem, Source, SourceId};
 
@@ -7,6 +9,7 @@ pub struct PiecesSource {
 }
 
 impl PiecesSource {
+    /// Creates a source for an API endpoint with a maximum activity count.
     pub fn new(base_url: String, max_items: usize) -> Self {
         Self {
             base_url,
@@ -14,6 +17,7 @@ impl PiecesSource {
         }
     }
 
+    /// Connects to the default local PiecesOS endpoint and requests up to 50 activities.
     pub fn new_default() -> Self {
         Self::new("http://localhost:39300".into(), 50)
     }

@@ -1,3 +1,5 @@
+//! Aggregates Claude project memories into per-project Obsidian vault notes.
+
 use anyhow::Result;
 use std::path::Path;
 use walkdir::WalkDir;
@@ -103,7 +105,10 @@ mod tests {
 
         sync_all(projects.path(), vault.path()).unwrap();
 
-        let out = vault.path().join("claude-memory").join("Users-joe-dev-minibox.md");
+        let out = vault
+            .path()
+            .join("claude-memory")
+            .join("Users-joe-dev-minibox.md");
         assert!(out.exists(), "expected context note at {}", out.display());
         let content = fs::read_to_string(&out).unwrap();
         assert!(content.contains("All tests passing."));
@@ -128,7 +133,10 @@ mod tests {
 
         // First sync — creates the file.
         sync_all(projects.path(), vault.path()).unwrap();
-        let out = vault.path().join("claude-memory").join("Users-joe-dev-minibox.md");
+        let out = vault
+            .path()
+            .join("claude-memory")
+            .join("Users-joe-dev-minibox.md");
         let mtime1 = fs::metadata(&out).unwrap().modified().unwrap();
 
         // Brief sleep to ensure mtime would differ if re-written.
@@ -138,7 +146,10 @@ mod tests {
         sync_all(projects.path(), vault.path()).unwrap();
         let mtime2 = fs::metadata(&out).unwrap().modified().unwrap();
 
-        assert_eq!(mtime1, mtime2, "file was rewritten despite no content change");
+        assert_eq!(
+            mtime1, mtime2,
+            "file was rewritten despite no content change"
+        );
     }
 
     #[test]
@@ -150,11 +161,7 @@ mod tests {
         for slug in ["-Users-alice-dev-minibox", "-Users-bob-dev-minibox"] {
             let memory_dir = projects.path().join(slug).join("memory");
             fs::create_dir_all(&memory_dir).unwrap();
-            fs::write(
-                memory_dir.join("state.md"),
-                format!("content for {slug}"),
-            )
-            .unwrap();
+            fs::write(memory_dir.join("state.md"), format!("content for {slug}")).unwrap();
         }
 
         sync_all(projects.path(), vault.path()).unwrap();

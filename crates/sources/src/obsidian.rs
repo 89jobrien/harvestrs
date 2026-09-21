@@ -1,3 +1,5 @@
+//! Harvests Markdown daily notes from an Obsidian vault.
+
 use async_trait::async_trait;
 use harvester_core::{HarvestError, HarvestedItem, Source, SourceId};
 use std::path::PathBuf;
@@ -8,6 +10,7 @@ pub struct ObsidianSource {
 }
 
 impl ObsidianSource {
+    /// Creates a source that reads daily notes from `daily_dir`.
     pub fn new(daily_dir: PathBuf) -> Self {
         Self { daily_dir }
     }
